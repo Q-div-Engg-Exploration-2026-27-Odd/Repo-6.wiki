@@ -1,12 +1,250 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>FOOD GRAIN SEGREGATION MACHINE – MOTOR CALCULATIONS</span></h1><p><span>This project contains the motor selection methodology and calculations for the FOOD GRAIN SEGREGATION MACHINE, where motors are selected primarily based on required torque, force and then matched with suitable RPM.</span></p><h2><span>Project Overview</span></h2><p><span>The Food Grain Segregation Machine is a portable grain sorting system capable of:</span></p><ul><li><p><span>Feeding grains through an input hopper.</span></p></li><li><p><span>Transporting grains using a conveyor belt.</span></p></li><li><p><span>Separating stones and grains using a vibrating sieve.</span></p></li><li><p><span>Removing dust through a fine mesh.</span></p></li><li><p><span>Controlling grain flow using a servo-operated diverter flap.</span></p></li><li><p><span>Collecting cleaned grains and impurities in separate containers.</span></p></li></ul><h2><span>Given Specifications</span></h2><ul><li><p><span>Overall machine length: 580 mm</span></p></li><li><p><span>Overall machine width: 186 mm</span></p></li><li><p><span>Overall machine height: 278 mm</span></p></li><li><p><span>Grain load: 1 kg (assumed)</span></p></li><li><p><span>Conveyor roller diameter: 28 mm</span></p></li><li><p><span>Conveyor roller radius: 14 mm = 0.014 m</span></p></li><li><p><span>Effective moving mass: 1.5 kg (assumed)</span></p></li><li><p><span>Friction coefficient: 0.3 (assumed)</span></p></li><li><p><span>Vibrating sieve box: 160 × 110 × 85 mm</span></p></li><li><p><span>Number of eccentric weights: 2</span></p></li><li><p><span>Eccentric weight offset: 4 mm</span></p></li><li><p><span>Servo diverter flap width: 67 mm</span></p></li><li><p><span>Supply voltage: 12V DC</span></p></li></ul><div><hr></div><h2><span>🔹 1. Conveyor Movement Motor Selection</span></h2><h3><span>Step 1: Load Calculation</span></h3><p><span>Effective moving mass:</span></p><p><span>m = 1.5 kg</span></p><p><span>Load force:</span></p><p><span>F = mg</span></p><p><span>F = 1.5 × 9.81</span></p><p><span>F = 14.715 N</span></p><p><span>Estimated friction force:</span></p><p><span>Friction force = μ × m × g</span></p><p><span>F = 0.3 × 1.5 × 9.81</span></p><p><span>F = 4.41 N</span></p><h3><span>Step 2: Required Torque Calculation</span></h3><p><span>Roller radius:</span></p><p><span>r = 0.014 m</span></p><p><span>T = F × r</span></p><p><span>T = 4.41 × 0.014</span></p><p><span>T = 0.0617 Nm</span></p><p><span>Including friction and safety factor of 2:</span></p><p><span>T_required = 0.0617 × 2</span></p><p><span>T_required = 0.1234 Nm</span></p><p><span>Approximately:</span></p><p><span>T_required = 0.124 Nm</span></p><h3><span>Step 3: RPM Selection Based on Torque</span></h3><p><span>A 12V DC geared motor capable of delivering ≥ 0.124 Nm torque is required.</span></p><p><span>A 30 RPM DC geared motor with a rated output torque of at least 0.2 Nm is selected for slow and controlled grain transportation.</span></p><h3><span>Step 4: Speed Verification</span></h3><p><span>D = 0.028 m</span></p><p><span>C = πD</span></p><p><span>C = 3.14 × 0.028</span></p><p><span>C = 0.08792 m</span></p><p><span>Speed = (RPM × C) / 60</span></p><p><span>Speed = (30 × 0.08792) / 60</span></p><p><span>Speed = 0.04396 m/s</span></p><p><span>Conveyor motor selection based on torque: YES (subject to datasheet verification).</span></p><div><hr></div><h2><span>🔹 2. Grain Separation Motor Selection</span></h2><h3><span>Step 1: Force Estimation</span></h3><p><span>Assumed specifications:</span></p><p><span>Moving sieve mass = 0.5 kg</span></p><p><span>Vibration frequency = 50 Hz (assumed for this example)</span></p><p><span>Vibration amplitude = 0.0005 m (assumed)</span></p><p><span>Formula:</span></p><p><span>F = m(2πf)²A</span></p><p><span>F = 0.5 × (2 × 3.14 × 50)² × 0.0005</span></p><p><span>F = 24.66 N</span></p><h3><span>Step 2: Required Vibration Force</span></h3><p><span>A vibration force of approximately 24.66 N is estimated under the assumed conditions.</span></p><h3><span>Step 3: RPM Selection Based on Vibration</span></h3><p><span>RPM = Frequency × 60</span></p><p><span>RPM = 50 × 60</span></p><p><span>RPM = 3000 RPM</span></p><p><span>A 12V DC eccentric vibration motor operating at approximately 3000 RPM is considered.</span></p><p><span>The motor must provide the required vibration force for the sieve assembly.</span></p><p><span>Grain separation motor selection based on vibration force: YES (subject to testing and eccentric-weight specifications).</span></p><div><hr></div><h2><span>🔹 3. Servo Motor Selection</span></h2><h3><span>Step 1: Force Estimation</span></h3><p><span>The servo motor operates the diverter flap to control grain flow.</span></p><p><span>Assumed specifications:</span></p><p><span>Flap and grain load = 0.1 kg</span></p><p><span>Distance from shaft = 0.0335 m</span></p><p><span>Force = mg</span></p><p><span>Force = 0.1 × 9.81</span></p><p><span>Force = 0.981 N</span></p><h3><span>Step 2: Required Torque Calculation</span></h3><p><span>T = F × r</span></p><p><span>T = 0.981 × 0.0335</span></p><p><span>T = 0.03286 Nm</span></p><p><span>Including safety factor of 2:</span></p><p><span>T_required = 0.03286 × 2</span></p><p><span>T_required = 0.06572 Nm</span></p><h3><span>Step 3: Servo Motor Selection</span></h3><p><span>A 5V servo motor capable of delivering ≥ 0.0657 Nm torque is required.</span></p><p><span>A servo motor with a rated torque of at least 0.1 Nm is selected for controlled opening and closing of the diverter flap.</span></p><p><span>Servo motor selection based on torque: YES (subject to flap testing).</span></p><div><hr></div><h2><span>🔹 4. Power Verification</span></h2><h3><span>Step 1: Motor Power Calculation</span></h3><p><span>Conveyor motor:</span></p><p><span>P = V × I</span></p><p><span>P = 12 × 1</span></p><p><span>P = 12 W</span></p><p><span>Vibration motor:</span></p><p><span>P = V × I</span></p><p><span>P = 12 × 0.8</span></p><p><span>P = 9.6 W</span></p><p><span>Servo motor:</span></p><p><span>P = V × I</span></p><p><span>P = 5 × 0.5</span></p><p><span>P = 2.5 W</span></p><p><span>Arduino Uno:</span></p><p><span>P = V × I</span></p><p><span>P = 5 × 0.5</span></p><p><span>P = 2.5 W</span></p><h3><span>Step 2: Total Power Requirement</span></h3><p><span>Total power = 12 + 9.6 + 2.5 + 2.5</span></p><p><span>Total power = 26.6 W</span></p><h3><span>Step 3: Adapter Selection</span></h3><p><span>I = P / V</span></p><p><span>I = 26.6 / 12</span></p><p><span>I = 2.22 A</span></p><p><span>Including 25% safety factor:</span></p><p><span>I_required = 2.22 × 1.25</span></p><p><span>I_required = 2.78 A</span></p><p><span>A 12V, 5A DC adapter is selected to provide sufficient power for the system, with a suitable 5V buck converter for the Arduino and servo.</span></p><div><hr></div><h2><span>🔹 5. Battery Selection</span></h2><p><span>Assuming one hour of operation:</span></p><p><span>Battery capacity = Current × Time</span></p><p><span>Ah = 2.78 × 1</span></p><p><span>Ah = 2.78 Ah</span></p><p><span>A 12V, 5Ah battery is selected as a preliminary choice.</span></p><p><span>The battery must support the actual motor startup and operating currents.</span></p><div><hr></div><h2><span>Final Summary</span></h2>
-Motor Function | Motor Type | Required Torque / Force | Selected RPM
--- | -- | -- | --
-Conveyor movement | 12V DC Geared Motor | 0.124 Nm | 30 RPM
-Grain separation | 12V DC Vibration Motor | 24.66 N* | 3000 RPM*
-Gate control | 5V Servo Motor | 0.0657 Nm | Position controlled
 
-<h2><span>Conclusion</span></h2><p><span>In this project, motors are selected by calculating the required load, torque and vibration force for each operation. Suitable motor RPM is then chosen based on the operating requirements. The conveyor motor transports grains, the vibration motor separates grains through different mesh screens, and the servo motor controls the diverter flap. A suitable adapter or battery is selected based on the estimated total power requirement, ensuring efficient operation of the Food Grain Segregation Machine.</span></p><!--EndFragment-->
-</body>
-</html>
+# FOOD GRAIN SEGREGATION MACHINE – MOTOR SELECTION
+
+This page contains the motor selection methodology and calculations for the Food Grain Segregation Machine. Motors are selected based on load, torque, RPM and power requirements.
+
+## Project Overview
+
+The Food Grain Segregation Machine is designed to:
+
+- Feed grains through an input hopper.
+- Transport grains using a conveyor belt.
+- Separate grains using three vibrating mesh screens.
+- Control grain flow using a servo motor.
+- Collect stones, dust and grains in separate containers.
+
+## Given Specifications
+
+- Overall machine dimensions: 580 × 186 × 278 mm
+- Conveyor roller diameter: 28 mm
+- Conveyor roller radius: 0.014 m
+- Grain load: 1 kg (assumed)
+- Effective moving mass: 1.5 kg (assumed)
+- Friction coefficient: 0.3 (assumed)
+- Vibrating sieve dimensions: 160 × 110 × 85 mm
+- Eccentric weight offset: 4 mm
+- Supply voltage: 12V DC
+
+---
+
+## 1. Conveyor Movement Motor Selection
+
+### Step 1: Load Calculation
+
+Given:
+
+m = 1.5 kg
+
+g = 9.81 m/s²
+
+F = m × g
+
+F = 1.5 × 9.81
+
+F = 14.715 N
+
+### Step 2: Friction Force Calculation
+
+Friction force = μ × m × g
+
+F = 0.3 × 1.5 × 9.81
+
+F = 4.41 N
+
+### Step 3: Required Torque Calculation
+
+Roller radius:
+
+r = 0.014 m
+
+T = F × r
+
+T = 4.41 × 0.014
+
+T = 0.0617 Nm
+
+Including safety factor of 2:
+
+T_required = 0.0617 × 2
+
+T_required = 0.1234 Nm
+
+### Step 4: RPM Selection
+
+A 12V DC geared motor capable of delivering at least 0.2 Nm rated torque is proposed.
+
+Selected speed = 30 RPM
+
+### Step 5: Speed Verification
+
+C = π × D
+
+C = 3.14 × 0.028
+
+C = 0.08792 m
+
+Speed = (RPM × C) / 60
+
+Speed = (30 × 0.08792) / 60
+
+Speed = 0.04396 m/s
+
+Conveyor motor selection based on torque: YES (subject to datasheet verification).
+
+---
+
+## 2. Vibrating Mesh Motor Selection
+
+### Step 1: Force Estimation
+
+Assumed specifications:
+
+- Moving mass = 0.5 kg
+- Vibration frequency = 20 Hz
+- Vibration amplitude = 0.0005 m
+
+Formula:
+
+F = m × (2πf)² × A
+
+F = 0.5 × (2 × 3.14 × 20)² × 0.0005
+
+F ≈ 3.95 N
+
+### Step 2: Motor Selection
+
+A 12V DC eccentric vibration motor is proposed.
+
+Preliminary vibration force = 3.95 N.
+
+The actual vibration force must be verified using the motor's eccentric mass and RPM.
+
+Vibrating motor selection: YES (subject to testing).
+
+---
+
+## 3. Servo Motor Selection
+
+### Step 1: Force Calculation
+
+Assumed specifications:
+
+- Flap and grain mass = 0.1 kg
+- Distance from shaft = 0.03 m
+
+F = m × g
+
+F = 0.1 × 9.81
+
+F = 0.981 N
+
+### Step 2: Torque Calculation
+
+T = F × r
+
+T = 0.981 × 0.03
+
+T = 0.0294 Nm
+
+Including safety factor of 2:
+
+T_required = 0.0294 × 2
+
+T_required = 0.0588 Nm
+
+### Step 3: Servo Selection
+
+A 5V servo motor with at least 0.1 Nm rated torque is proposed.
+
+Servo motor selection based on torque: YES (subject to testing).
+
+---
+
+## 4. Power Requirement Calculation
+
+### Step 1: Motor Power
+
+Conveyor motor:
+
+P = 12 × 1 = 12 W
+
+Vibration motor:
+
+P = 12 × 0.8 = 9.6 W
+
+Servo motor:
+
+P = 5 × 0.5 = 2.5 W
+
+Arduino Uno:
+
+P = 5 × 0.5 = 2.5 W
+
+### Step 2: Total Power
+
+Total power = 12 + 9.6 + 2.5 + 2.5
+
+Total power = 26.6 W
+
+### Step 3: Adapter Current
+
+I = P / V
+
+I = 26.6 / 12
+
+I = 2.22 A
+
+Including 25% safety margin:
+
+I_required = 2.22 × 1.25
+
+I_required = 2.78 A
+
+Selected adapter = 12V, 5A.
+
+---
+
+## 5. Battery Selection
+
+Assuming one hour of operation:
+
+Battery capacity = Current × Time
+
+Ah = 2.78 × 1
+
+Ah = 2.78 Ah
+
+Selected battery = 12V, 5Ah.
+
+---
+
+## 6. Final Power Supply Summary
+
+| Parameter | Selected Specification |
+|---|---|
+| Total estimated power | 26.6 W |
+| Adapter | 12V, 5A |
+| Battery | 12V, 5Ah |
+| Buck converter | 12V to 5V |
+| Controller | Arduino Uno |
+| Motor driver | 12V compatible motor driver |
+
+---
+
+## 7. Final Motor Selection Summary
+
+| Motor Function | Motor Type | Required Torque / Force | Selected RPM |
+|---|---|---|---|
+| Conveyor movement | 12V DC geared motor | 0.2 Nm minimum | 30 RPM |
+| Grain separation | 12V vibration motor | 3.95 N (estimated) | Datasheet dependent |
+| Gate control | 5V servo motor | 0.1 Nm minimum | Position controlled |
+
+---
+
+## Conclusion
+
+The Food Grain Segregation Machine uses three actuators for conveyor movement, grain separation and gate control. Motor selection is based on preliminary load, torque, vibration force and power calculations.
+
+A 12V DC geared motor is proposed for conveyor movement, a 12V vibration motor for grain separation and a 5V servo motor for gate control.
+
+A 12V, 5A adapter and 12V, 5Ah battery are proposed for the power supply. Final component selection will be confirmed through actual load testing and manufacturer datasheets.
