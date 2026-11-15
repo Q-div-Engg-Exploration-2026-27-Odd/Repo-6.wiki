@@ -248,6 +248,7 @@ The Food Grain Segregation Machine uses three actuators for conveyor movement, g
 A 12V DC geared motor is proposed for conveyor movement, a 12V vibration motor for grain separation and a 5V servo motor for gate control.
 
 A 12V, 5A adapter and 12V, 5Ah battery are proposed for the power supply. Final component selection will be confirmed through actual load testing and manufacturer datasheets.
-flowchart
+
+|flowchart|
 <img width="200" height="400" alt="WhatsApp Image 2026-11-15 at 8 15 19 PM" src="https://github.com/user-attachments/assets/366db670-d9cc-4866-9d83-d4f09ed322d0" />
 
